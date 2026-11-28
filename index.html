@@ -1223,6 +1223,31 @@
     .g-item:nth-child(3), .g-item:nth-child(4) { grid-column: span 1; }
   }
     </style>
+<style>
+/* 2026-11-28 追加（内田さんの指示）: ストアのカードの文字を中央に */
+#shop .product-card { text-align: center; align-items: stretch; }
+/* 番号は左上の決まった場所に、曲名はカードの真ん中に（内田さん「数字だけ左で、真ん中に曲名の方が見てくれがいい」）。
+   番号を曲名と同じ行で中央に寄せると、曲名の長さでカードごとに番号の位置がずれるため、番号だけ左上に固定する。 */
+#shop .product-head { display: block; }
+#shop .product-num { position: absolute; top: 1.35rem; left: 1.5rem; }
+#shop .product-title { padding: 0 2.4rem; }
+#shop .product-card .card-btn { margin-top: auto; }
+/* 2026-11-28 追加: 公認スタンプの名前を目立たせる。
+   内田さん「赤は色が合わなかった。ここで使われている Fabas の青で。文字は1.5倍ぐらい。キエルちゃんは白で」
+   → 公認＝このページの青（--blue3）・1.5倍・太字／名前＝白・太字／カードの枠も同じ青。 */
+.stamp-product-card.is-official { border-color: rgba(123, 188, 230, 0.6); box-shadow: 0 0 0 1px rgba(123, 188, 230, 0.2), 0 10px 30px rgba(0, 0, 0, 0.35); }
+.stamp-product-name.is-official { font-size: 1.2rem; font-weight: 900; letter-spacing: 1px; line-height: 1.5; }
+.stamp-official-tag { display: block; color: var(--blue3); font-weight: 900; font-size: 1.3rem; letter-spacing: 0.18em; margin-bottom: 0.15rem; text-shadow: 0 0 16px rgba(123, 188, 230, 0.45); }
+.stamp-official-name { display: block; color: #ffffff; font-weight: 900; white-space: nowrap; }
+/* 緑の「LINE STORE で購入」を3枚とも同じ高さに（内田さん「緑のボタンが揃っていないと気持ち悪い」）。
+   公認だけ名前が2行（Fabas公認／キエルちゃん）なので、ほかの2枚は1行ぶん空けて、名前を2行目の高さに置く。
+   画像の有無とは関係なく、名前の行数の差でずれていた。スマホ（1列に縦並び）では空けない。 */
+.stamp-product-card { display: flex; flex-direction: column; align-items: center; }
+.stamp-product-card .stamp-btn { margin-top: auto; }
+@media (min-width: 769px) {
+  .stamp-product-card .stamp-product-name { min-height: 3.9rem; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; }
+}
+</style>
 </head>
 <body>
 
@@ -1236,7 +1261,6 @@
     <li><a href="#shop">Store</a></li>
     <li><a href="#stamp">Stamp</a></li>
     <li><a href="#counseling">Counseling</a></li>
-    <li><a href="#game">Game</a></li>
     <li><a href="#links">Links</a></li>
   </ul>
   <button class="nav-burger" id="nav-burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-list">
@@ -1492,7 +1516,7 @@
         <p>
           Fabas（ファバス）。<br>
           その名は <span class="highlight">Fabrication（創作・虚構）</span>と
-          <span class="highlight">嘘（as）</span>を組み合わせた造語。
+          <span class="highlight">As（〜のように）</span>を組み合わせた造語。
         </p>
         <p>
           現実と虚構、真実と嘘。<br>
@@ -1551,10 +1575,10 @@
 <!-- MUSIC -->
 <section id="music">
   <div class="inner">
-    <p class="sec-label">Music</p>
-    <h2 class="sec-title">楽曲</h2>
-    <div class="sec-line"></div>
-    <p class="sec-desc" style="margin-bottom:3rem;">全20曲。Fabasの世界を、ここで。</p>
+    <p class="sec-label" style="display:block; text-align:center;">Music</p>
+    <h2 class="sec-title" style="text-align:center;">楽曲</h2>
+    <div class="sec-line" style="margin-left:auto; margin-right:auto;"></div>
+    <p class="sec-desc" style="margin:0 auto 3rem; text-align:center;">全16曲。Fabasの世界を、ここで。</p>
     <div class="music-grid">
 
       <div class="track reveal">
@@ -1563,43 +1587,43 @@
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">02</span><div><p class="track-title">鉄の花束</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">02</span><div><p class="track-title">ジムのうた</p><p class="track-meta">Fabas</p></div></div>
+        <button class="track-video" data-vid="f2NpP6DPPYo" data-start="1" aria-label="ジムのうた を再生"><img src="https://i.ytimg.com/vi/f2NpP6DPPYo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
+      </div>
+
+      <div class="track reveal">
+        <div class="track-head"><span class="track-num">03</span><div><p class="track-title">グッバイ宣言〜忖度なんかいらない〜</p><p class="track-meta">Fabas</p></div></div>
+        <button class="track-video" data-vid="PgrEpUynzHI" data-start="0" aria-label="グッバイ宣言〜忖度なんかいらない〜 を再生"><img src="https://i.ytimg.com/vi/PgrEpUynzHI/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
+      </div>
+
+      <div class="track reveal">
+        <div class="track-head"><span class="track-num">04</span><div><p class="track-title">ボタニカルな風の歌</p><p class="track-meta">Fabas</p></div></div>
+        <button class="track-video" data-vid="kwMT2vcZNxo" data-start="0" aria-label="ボタニカルな風の歌 を再生"><img src="https://i.ytimg.com/vi/kwMT2vcZNxo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
+      </div>
+
+      <div class="track reveal">
+        <div class="track-head"><span class="track-num">05</span><div><p class="track-title">鉄の花束</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="aZFA-zR9YMg" data-start="0" aria-label="鉄の花束 を再生"><img src="https://i.ytimg.com/vi/aZFA-zR9YMg/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">03</span><div><p class="track-title">星屑の巡礼</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">06</span><div><p class="track-title">星屑の巡礼</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="S_6a9NdXjUQ" data-start="0" aria-label="星屑の巡礼 を再生"><img src="https://i.ytimg.com/vi/S_6a9NdXjUQ/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">04</span><div><p class="track-title">仮面マスカレイド</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">07</span><div><p class="track-title">仮面マスカレイド</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="eAW9G7a_MIo" data-start="0" aria-label="仮面マスカレイド を再生"><img src="https://i.ytimg.com/vi/eAW9G7a_MIo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">05</span><div><p class="track-title">Step by step</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">08</span><div><p class="track-title">Step by step</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="A3b2G1g6vgM" data-start="0" aria-label="Step by step を再生"><img src="https://i.ytimg.com/vi/A3b2G1g6vgM/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">06</span><div><p class="track-title">ウォッカの波、ラムの風</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="ajdOyUPQilc" data-start="2" aria-label="ウォッカの波、ラムの風 を再生"><img src="https://i.ytimg.com/vi/ajdOyUPQilc/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">07</span><div><p class="track-title">夜の手</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">09</span><div><p class="track-title">夜の手</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="UR-MPm6u14s" data-start="0" aria-label="夜の手 を再生"><img src="https://i.ytimg.com/vi/UR-MPm6u14s/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">08</span><div><p class="track-title">バカで何が悪い？</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="grgDvFqNUtg" data-start="0" aria-label="バカで何が悪い？ を再生"><img src="https://i.ytimg.com/vi/grgDvFqNUtg/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">09</span><div><p class="track-title">ボタニカルな風の歌</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="kwMT2vcZNxo" data-start="0" aria-label="ボタニカルな風の歌 を再生"><img src="https://i.ytimg.com/vi/kwMT2vcZNxo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
@@ -1613,48 +1637,28 @@
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">12</span><div><p class="track-title">ひとりごと</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="h2yR2nbs8ZQ" data-start="0" aria-label="ひとりごと を再生"><img src="https://i.ytimg.com/vi/h2yR2nbs8ZQ/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">13</span><div><p class="track-title">永遠の花 Eternal Flower</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">12</span><div><p class="track-title">永遠の花 Eternal Flower</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="3cNIwaSC7jU" data-start="65" aria-label="永遠の花 Eternal Flower を再生"><img src="https://i.ytimg.com/vi/3cNIwaSC7jU/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">14</span><div><p class="track-title">Snow drop</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">13</span><div><p class="track-title">Snow drop</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="qSJjnkicG_Y" data-start="0" aria-label="Snow drop を再生"><img src="https://i.ytimg.com/vi/qSJjnkicG_Y/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">15</span><div><p class="track-title">グッバイ宣言〜忖度なんかいらない〜</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="PgrEpUynzHI" data-start="0" aria-label="グッバイ宣言〜忖度なんかいらない〜 を再生"><img src="https://i.ytimg.com/vi/PgrEpUynzHI/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">16</span><div><p class="track-title">だんだだん</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">14</span><div><p class="track-title">だんだだん</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="uXLG2jsKa40" data-start="0" aria-label="だんだだん を再生"><img src="https://i.ytimg.com/vi/uXLG2jsKa40/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">17</span><div><p class="track-title">蛙の都市</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">15</span><div><p class="track-title">蛙の都市</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="S4h-W0z1jMo" data-start="0" aria-label="蛙の都市 を再生"><img src="https://i.ytimg.com/vi/S4h-W0z1jMo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
       <div class="track reveal">
-        <div class="track-head"><span class="track-num">18</span><div><p class="track-title">人生の軌跡 〜果てしなき旅路〜</p><p class="track-meta">Fabas</p></div></div>
+        <div class="track-head"><span class="track-num">16</span><div><p class="track-title">人生の軌跡 〜果てしなき旅路〜</p><p class="track-meta">Fabas</p></div></div>
         <button class="track-video" data-vid="qD0-JzWZK1A" data-start="0" aria-label="人生の軌跡 〜果てしなき旅路〜 を再生"><img src="https://i.ytimg.com/vi/qD0-JzWZK1A/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">19</span><div><p class="track-title">チーム友達</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="uugs7ZIID7Y" data-start="0" aria-label="チーム友達 を再生"><img src="https://i.ytimg.com/vi/uugs7ZIID7Y/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
-      </div>
-
-      <div class="track reveal">
-        <div class="track-head"><span class="track-num">20</span><div><p class="track-title">ジムのうた</p><p class="track-meta">Fabas</p></div></div>
-        <button class="track-video" data-vid="f2NpP6DPPYo" data-start="1" aria-label="ジムのうた を再生"><img src="https://i.ytimg.com/vi/f2NpP6DPPYo/hqdefault.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span></button>
       </div>
 
     </div>
@@ -1767,16 +1771,6 @@
         <a href="https://linkco.re/HCMxzyGu" target="_blank" rel="noopener" class="card-btn">各ストアで聴く・購入する &#8594;</a>
       </div>
 
-      <!-- 07. 現代の将軍 -->
-      <div class="product-card">
-        <div class="product-head">
-          <span class="product-num">07</span>
-          <h3 class="product-title">現代の将軍<small>feat. うっちーP [Remix]</small></h3>
-        </div>
-        <p class="product-meta">Fabas</p>
-        <a href="https://linkco.re/GpEHAPN7" target="_blank" rel="noopener" class="card-btn">各ストアで聴く・購入する &#8594;</a>
-      </div>
-
     </div>
 
     <p class="store-note">
@@ -1794,17 +1788,17 @@
       <h2 class="sec-title">LINEスタンプ</h2>
       <span class="stamp-badge-sale">販売中</span>
       <p>
-        オリジナルキャラクターたちのLINEスタンプ好評販売中！<br>
+        オリジナルキャラクターたちのLINEスタンプを販売しています。<br>
         日常のトークをもっと楽しく彩りましょう。
       </p>
     </div>
     <div class="stamp-products reveal">
-      <!-- チャッピーAI -->
-      <div class="stamp-product-card">
-        <img src="https://stickershop.line-scdn.net/stickershop/v1/product/33598092/LINEStorePC/main.png" alt="チャッピーAI" loading="lazy">
-        <div class="stamp-product-name">チャッピーAI</div>
+      <!-- Fabas公認キエルちゃん -->
+      <div class="stamp-product-card is-official">
+        <img src="https://stickershop.line-scdn.net/stickershop/v1/product/33511657/LINEStorePC/main.png" alt="Fabas公認キエルちゃん" loading="lazy">
+        <div class="stamp-product-name is-official"><span class="stamp-official-tag">Fabas公認</span><span class="stamp-official-name">「キエルちゃん」</span></div>
         <div class="stamp-product-price">&yen;120（税込）</div>
-        <a href="https://line.me/S/sticker/33598092" target="_blank" rel="noopener" class="stamp-btn">LINE STORE で購入</a>
+        <a href="https://store.line.me/stickershop/product/33511657/ja" target="_blank" rel="noopener" class="stamp-btn">LINE STORE で購入</a>
       </div>
       <!-- モフタンの日常スタンプ -->
       <div class="stamp-product-card">
@@ -1813,12 +1807,12 @@
         <div class="stamp-product-price">&yen;120（税込）</div>
         <a href="https://line.me/S/sticker/33615861" target="_blank" rel="noopener" class="stamp-btn">LINE STORE で購入</a>
       </div>
-      <!-- Fabas公認キエルちゃん -->
+      <!-- チャッピーAI -->
       <div class="stamp-product-card">
-        <img src="https://stickershop.line-scdn.net/stickershop/v1/product/33511657/LINEStorePC/main.png" alt="Fabas公認キエルちゃん" loading="lazy">
-        <div class="stamp-product-name">Fabas公認「キエルちゃん」</div>
+        <img src="https://stickershop.line-scdn.net/stickershop/v1/product/33598092/LINEStorePC/main.png" alt="チャッピーAI" loading="lazy">
+        <div class="stamp-product-name">チャッピーAI</div>
         <div class="stamp-product-price">&yen;120（税込）</div>
-        <a href="https://store.line.me/stickershop/product/33511657/ja" target="_blank" rel="noopener" class="stamp-btn">LINE STORE で購入</a>
+        <a href="https://line.me/S/sticker/33598092" target="_blank" rel="noopener" class="stamp-btn">LINE STORE で購入</a>
       </div>
     </div>
   </div>
@@ -1830,7 +1824,7 @@
     <div class="counseling-card reveal">
       <p class="sec-label">Counseling</p>
       <h2 class="sec-title" style="margin-bottom:0.8rem;">カウンセリング窓口</h2>
-      <p class="counseling-sub">上級心理カウンセラー &#215; Fabasメソッド&#174;</p>
+      <p class="counseling-sub">上級心理カウンセラー &#215; Fabasメソッド</p>
       <span class="reply-badge">&#128338; 24時間以内のご返信を保証</span>
       <p class="counseling-lead">
         夜中にひとりで抱えている想いを、ここでそっと吐き出してみませんか。<br>
@@ -1838,17 +1832,17 @@
       </p>
 
       <div class="service-grid">
-        <a href="https://coconala.com/services/4192277" target="_blank" rel="noopener" class="service-tile">恋愛相談 <span class="price">&yen;1,000 &#8594;</span></a>
-        <a href="https://coconala.com/services/4192350" target="_blank" rel="noopener" class="service-tile">人間関係相談 <span class="price">&yen;1,000 &#8594;</span></a>
-        <a href="https://coconala.com/services/4192359" target="_blank" rel="noopener" class="service-tile">メンタル相談 <span class="price">&yen;1,000 &#8594;</span></a>
-        <a href="https://coconala.com/services/4192364" target="_blank" rel="noopener" class="service-tile">仕事相談 <span class="price">&yen;1,000 &#8594;</span></a>
+        <a href="https://coconala.com/services/4192277" target="_blank" rel="noopener" class="service-tile">恋愛相談 <span class="price">&yen;3,000 &#8594;</span></a>
+        <a href="https://coconala.com/services/4192350" target="_blank" rel="noopener" class="service-tile">人間関係相談 <span class="price">&yen;10,000 &#8594;</span></a>
+        <a href="https://coconala.com/services/4192359" target="_blank" rel="noopener" class="service-tile">メンタル相談 <span class="price">&yen;10,000 &#8594;</span></a>
+        <a href="https://coconala.com/services/4192364" target="_blank" rel="noopener" class="service-tile">仕事相談 <span class="price">&yen;10,000 &#8594;</span></a>
       </div>
 
       <a href="https://coconala.com/users/6047095" target="_blank" rel="noopener" class="btn">ココナラでお悩みを聴く &#8594;</a>
 
       <p class="counseling-cred">
         上級心理カウンセラー / 心理カウンセラー（資格保有）<br>
-        YouTubeチャンネル登録者 6.72万人 / Fabasメソッド&#174;開発者・うっちーピー
+        YouTubeチャンネル登録者 7.2万人 / Fabasメソッド開発者・うっちーピー
       </p>
     </div>
   </div>
@@ -1882,22 +1876,6 @@
   </div>
 </section>
 
-<!-- 学長クエスト ゲームセクション（2026-06-13 追加・うっちーP） -->
-<section id="game" style="background:#0a0a10;padding:110px 1.5rem;border-top:1px solid rgba(74,142,201,0.08);">
-  <div style="max-width:720px;margin:0 auto;text-align:center;">
-    <p style="font-size:0.6rem;letter-spacing:6px;text-transform:uppercase;color:#7bbce6;margin:0 0 1rem;">Game</p>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;letter-spacing:3px;color:#fff;margin:0 0 0.4rem;">学長クエスト</h2>
-    <p style="font-size:0.95rem;color:#9fb0c4;letter-spacing:1px;margin:0 0 1.8rem;">〜小金持ち山 登頂の道〜</p>
-    <img src="ribe-quest/assets/title.png" alt="学長クエスト タイトル画面" style="width:100%;max-width:420px;border-radius:12px;border:1px solid rgba(74,142,201,0.2);box-shadow:0 8px 30px rgba(0,0,0,0.5);margin:0 0 1.8rem;">
-    <p style="color:#c8d0dc;font-weight:300;line-height:2;font-size:0.92rem;max-width:560px;margin:0 auto 2.2rem;">
-      お金の「5つの力」で &ldquo;毒キノコ&rdquo;（ぼったくり・リボ・FX&hellip;）を 見やぶる ドット絵RPG。<br>
-      両学長の「だれか リベ大のゲーム作ってくれないかな」に応えた、<b style="color:#b8dff0;">非公式のファン作品</b>です。<br>
-      スマホ・PC どちらも 無料・登録不要 で遊べます。
-    </p>
-    <a href="https://fabas-official.github.io/ribe-quest/landing.html" style="display:inline-block;background:linear-gradient(180deg,#f7cf63,#e0a92e);color:#23180a;font-size:1.1rem;font-weight:700;text-decoration:none;padding:16px 46px;border-radius:14px;box-shadow:0 6px 0 #9a7416,0 10px 22px rgba(0,0,0,0.45);letter-spacing:2px;">&#127918; 学長クエストで あそぶ</a>
-    <p style="font-size:0.7rem;color:#5a6070;letter-spacing:2px;margin:1.6rem 0 0;">リベ大・両学長とは関係のない個人制作です（公式素材は不使用）</p>
-  </div>
-</section>
 
 <footer>
   <a href="#" class="to-top" aria-label="ページの先頭へ戻る">&#8593;</a>
